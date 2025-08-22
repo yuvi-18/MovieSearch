@@ -1,0 +1,97 @@
+.favorites {
+  padding: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+  border-left: 4px solid #ffd700;
+  border-right: 4px solid #ffd700;
+}
+
+.favorites h2 {
+  margin-bottom: 2rem;
+  text-align: center;
+  font-size: 2.5rem;
+  color: #ffd700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.favorites-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  margin: 2rem auto;
+  max-width: 600px;
+}
+
+.favorites-empty h2 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  color: #e50914;
+}
+
+.favorites-empty p {
+  color: #999;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.favorites-empty p:last-child {
+  color: #ffd700;
+  background: rgba(255, 215, 0, 0.08);
+}
+
+
+/* Animation for new favorites being added */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.movies-grid > * {
+  animation: fadeIn 0.3s ease-out forwards;
+  box-shadow: 0 2px 8px #ffd70022;
+}
+
+.favorites button {
+  background: linear-gradient(90deg, #e50914 0%, #ffd700 100%);
+  color: #232526;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 2px 8px rgba(229, 9, 20, 0.1);
+  transition: background 0.2s, color 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.favorites button:hover {
+  background: linear-gradient(90deg, #ffd700 0%, #e50914 100%);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(229, 9, 20, 0.18);
+}
+
+.favorites button:focus {
+  outline: 2px solid #e50914;
+  outline-offset: 2px;
+}
+
+.favorites button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ffd700 0%, #e50914 100%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.favorites button:hover::after {
+  opacity: 1;
+}

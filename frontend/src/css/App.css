@@ -1,0 +1,28 @@
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(120deg, #232526 0%, #414345 100%);
+  animation: fadeInMain 0.7s cubic-bezier(0.4,0,0.2,1);
+  min-height: 80vh;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fadeInMain {
+  from { opacity: 0; transform: translateY(20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 0;
+  background: radial-gradient(circle at 20% 20%, #ffd70022 0%, transparent 60%),
+              radial-gradient(circle at 80% 80%, #e5091444 0%, transparent 70%);
+  pointer-events: none;
+}
